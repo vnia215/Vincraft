@@ -1,0 +1,352 @@
+body {
+    margin: 0;
+    padding: 0;
+    padding-top: 160px;
+    font-family: "League Spartan", sans-serif;
+    background-color: #1c2b3a;
+    background: url('asset/bekgroundmainkreft.jpg') center/cover no-repeat fixed;
+}
+
+.navbar {
+    background-color: #1c2b3a;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    color: #fff;
+    padding: 18px 40px;
+    border-bottom: 4px solid #6d7bb4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.navbar ul li a:hover {
+    color: #9ca9e8;
+}
+
+.username {
+    margin-left: auto;  
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.detail-container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.post-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(28, 43, 58, 0.85);
+    border-radius: 8px;
+}
+
+.post-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 1px 1px 3px #000;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.post-meta {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 14px;
+    color: #ddd;
+    flex-wrap: wrap;
+}
+
+.post-meta span {
+    font-weight: 600;
+}
+
+.post-content {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.post-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.post-image img {
+    width: 100%;
+    max-width: 280px;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.post-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.likes-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+}
+
+.like-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.like-btn:hover {
+    transform: scale(1.15);
+}
+
+.like-count {
+    font-weight: 700;
+    color: #e74c3c;
+    font-size: 16px;
+}
+
+.post-description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+    text-align: justify;
+}
+
+.post-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.watch-video-btn {
+    background: #ff9800;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.watch-video-btn:hover {
+    background: #e68900;
+    transform: translateY(-2px);
+}
+
+.edit-btn {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.edit-btn:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+.delete-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+}
+
+.report-btn {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+    align-self: flex-start;
+}
+
+.report-btn:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+.comments-section {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.comments-section h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.comments-list {
+    margin-bottom: 30px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.comment {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid #3498db;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.comment-author {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+}
+
+.comment-date {
+    color: #999;
+    font-size: 12px;
+    font-weight: normal;
+    margin-left: 10px;
+}
+
+.delete-comment-btn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+    padding: 0;
+}
+
+.delete-comment-btn:hover {
+    transform: scale(1.2);
+}
+
+.comment-text {
+    margin: 0;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.comment-form {
+    border-top: 2px solid #eee;
+    padding-top: 20px;
+}
+
+.comment-form p {
+    margin: 0 0 15px 0;
+    font-weight: 700;
+    color: #333;
+    font-size: 14px;
+}
+
+.comment-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: 'League Spartan', sans-serif;
+    font-size: 13px;
+    resize: vertical;
+    min-height: 80px;
+    margin-bottom: 15px;
+}
+
+.comment-input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 8px rgba(52, 152, 219, 0.2);
+}
+
+.post-comment-btn {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.post-comment-btn:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.85);
+    color: white;
+    margin-top: 40px;
+}

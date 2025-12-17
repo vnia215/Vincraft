@@ -1,0 +1,157 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "League Spartan", sans-serif;
+    background-color: #1c2b3a;
+    background: url('asset/bekgroundmainkreft.jpg') center/cover no-repeat fixed;
+    padding-top: 110px;
+}
+
+.navbar {
+    background-color: #1c2b3a;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    color: #fff;
+    padding: 18px 40px;
+    border-bottom: 4px solid #6d7bb4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.navbar ul li a:hover {
+    color: #9ca9e8;
+}
+
+.navbar ul li a:hover {
+    color: #9ca9e8;
+}
+
+.manage-categories-section, .manage-report-section {
+    max-width: 1200px;
+    margin: 8px auto 120px;
+    padding: 0 20px;
+}
+
+.manage-title{
+    position: relative;
+    text-align: center;
+    color: #fff;
+    font-size: 36px;
+    letter-spacing: 2px;
+    margin: 0 0 18px;
+    font-weight: 800;
+}
+.manage-title:before {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    height: 2px;
+    background: rgba(255,255,255,0.12);
+    top: 8px;
+}
+
+
+.add-bar{
+    max-width: 1100px;
+    margin: 18px auto;
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+.add-bar input { 
+    flex:1; 
+    padding:12px 14px; 
+    border-radius:8px; 
+    border:1px solid #e6e6e6; 
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06); 
+}
+
+.add-bar .add-btn { 
+    background:#28a745; 
+    color:#fff; 
+    padding:10px 16px; 
+    border-radius:8px; 
+    border:none; 
+    font-weight:700; 
+    cursor:pointer; 
+    box-shadow: 0 6px 14px rgba(40,167,69,0.12); 
+}
+
+.table-wrap { 
+    max-width:1100px; 
+    margin: 12px auto 30px; 
+    background: rgba(255,255,255,0.96); 
+    border-radius:10px; padding:14px; 
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12); 
+    border-top:3px solid rgba(59,180,244,0.9); 
+}
+
+.manage-table { 
+    width:100%; 
+    border-collapse:collapse; 
+    min-width:700px 
+}
+
+.manage-table thead th { 
+    text-align:left; 
+    padding:12px 16px; 
+    font-weight:700; 
+    color:#222; 
+    background:transparent; 
+    border-bottom:2px solid rgba(0,0,0,0.06); 
+}
+
+.manage-table tbody td { 
+    padding:12px 16px; 
+    border-bottom:1px solid rgba(0,0,0,0.04); 
+    color:#333 
+}
+
+.delete-btn { 
+    background:#dc3545; 
+    color:#fff; 
+    border:none; 
+    padding:8px 14px; 
+    border-radius:6px; 
+    cursor:pointer; 
+    font-weight:600; 
+    font-size:12px; 
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 18px 20px;
+    background: rgba(0,0,0,0.92);
+    color: white;
+    font-size: 13px;
+}
+
