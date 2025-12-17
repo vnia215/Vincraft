@@ -1,78 +1,158 @@
+<?php
+session_start();
+include 'database.php';
+
+if (!isset($_GET['post_id'])) {
+    header("Location: Browse.php");
+    exit;
+}
+
+$postID = $_GET['post_id'];
+$userID = $_SESSION['user_id'] ?? null;
+
+$postStmt = mysqli_prepare($conn, "
+    SELECT p.*, u.Username 
+    FROM Post p 
+    JOIN User u ON p.UserID = u.UserID 
+    WHERE p.PostID=?
+");
+mysqli_stmt_bind_param($postStmt, "s", $postID);
+mysqli_stmt_execute($postStmt);
+$post = mysqli_fetch_assoc(mysqli_stmt_get_result($postStmt));
+
+if (!$post) {
+    exit;
+}
+
+$likeStmt = mysqli_prepare($conn, "SELECT COUNT(*) AS total FROM `Like` WHERE PostID=?");
+mysqli_stmt_bind_param($likeStmt, "s", $postID);
+mysqli_stmt_execute($likeStmt);
+$likes = mysqli_fetch_assoc(mysqli_stmt_get_result($likeStmt))['total'];
+
+$liked = false;
+if ($userID) {
+    $checkLike = mysqli_prepare($conn, "SELECT * FROM `Like` WHERE PostID=? AND UserID=?");
+    mysqli_stmt_bind_param($checkLike, "ss", $postID, $userID);
+    mysqli_stmt_execute($checkLike);
+    $liked = mysqli_num_rows(mysqli_stmt_get_result($checkLike)) > 0;
+}
+
+$commentStmt = mysqli_prepare($conn, "
+    SELECT c.*, u.Username 
+    FROM Comment c 
+    JOIN User u ON c.UserID = u.UserID 
+    WHERE c.PostID=? 
+    ORDER BY c.CommentDate DESC
+");
+mysqli_stmt_bind_param($commentStmt, "s", $postID);
+mysqli_stmt_execute($commentStmt);
+$comments = mysqli_stmt_get_result($commentStmt);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DetailPage</title>
-    <link href='https://fonts.googleapis.com/css?family=League Spartan' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css?family=League Spartan" rel="stylesheet">
     <link rel="stylesheet" href="DetailPage.css">
 </head>
 <body>
-    <nav class="navbar">
-        <h1>VinCraft Community</h1>
-        <ul>
-            <li><a href="HomeCrafter.html">Home</a></li>
-            <li><a href="Browse.html">Browse Posts</a></li>
-            <li><a href="UploadPage.php">Upload Post</a></li>
-            <li><a href="MyPost.html">My Posts</a></li>
-            <li><a href="Login.php">Logout</a></li>
-            <li class="username">Welcome <span>[USERNAME]</span></li>
-        </ul>
-    </nav>
 
-    <main class="detail-container">
-        <section class="post-header">
-            <h1>OMG, check out the new gun mod on my YouTube Channel!</h1>
-            <div class="post-meta">
-                <span class="author">By Vina</span>
-                <span class="date">Jul 10, 2025</span>
-                <span class="category">News</span>
-            </div>
-        </section>
+<nav class="navbar">
+    <h1>VinCraft Community</h1>
+    <ul>
+        <li><a href="HomeCrafter.php">Home</a></li>
+        <li><a href="Browse.php">Browse Posts</a></li>
+        <li><a href="UploadPage.php">Upload Post</a></li>
+        <li><a href="MyPost.php">My Posts</a></li>
+        <li><a href="Logout.php">Logout</a></li>
+        <li class="username">Welcome <span><?= $_SESSION['username'] ?? 'Guest' ?></span></li>
+    </ul>
+</nav>
 
-        <section class="post-content">
-            <div class="post-image">
-                <img src="asset/gone.png" alt="Post thumbnail">
-            </div>
-            <div class="post-info">
-                <div class="likes-section">
-                    <button class="like-btn">❤️</button>
-                    <span class="like-count">999999k Likes</span>
-                </div>
-                <p class="post-description">
-                    Look at me guys im so cool with my new gun mod yo
-                </p>
-                <div class="post-actions">
-                    <button class="watch-video-btn">▶ Watch Video</button>
-                    <button class="edit-btn">Edit</button>
-                </div>
-            </div>
-        </section>
+<main class="detail-container">
+    <section class="post-header">
+        <h1><?= htmlspecialchars($post['Title']) ?></h1>
+        <div class="post-meta">
+            <span class="author">By <?= htmlspecialchars($post['Username']) ?></span>
+            <span class="date"><?= date("M d, Y", strtotime($post['PostDate'])) ?></span>
+            <span class="category"><?= htmlspecialchars($post['Category']) ?></span>
+        </div>
+    </section>
 
-        <section class="comments-section">
-            <h3>Comments (1)</h3>
-            <div class="comments-list">
+    <section class="post-content">
+        <div class="post-image">
+            <img src="<?= htmlspecialchars($post['Image']) ?>">
+        </div>
+
+        <div class="post-info">
+            <div class="likes-section">
+                <form method="POST" action="LikePost.php">
+                    <input type="hidden" name="post_id" value="<?= $postID ?>">
+                    <button class="like-btn"><?= $liked ? '❤️' : '🤍' ?></button>
+                </form>
+                <span class="like-count"><?= $likes ?> Likes</span>
+            </div>
+
+            <p class="post-description">
+                <?= nl2br(htmlspecialchars($post['Description'])) ?>
+            </p>
+
+            <div class="post-actions">
+                <?php if ($post['VideoLink']): ?>
+                    <a href="<?= $post['VideoLink'] ?>" target="_blank">
+                        <button class="watch-video-btn">▶ Watch Video</button>
+                    </a>
+                <?php endif; ?>
+
+                <?php if ($userID === $post['UserID']): ?>
+                    <a href="EditPost.php?post_id=<?= $postID ?>">
+                        <button class="edit-btn">Edit</button>
+                    </a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </section>
+
+    <section class="comments-section">
+        <h3>Comments (<?= mysqli_num_rows($comments) ?>)</h3>
+
+        <div class="comments-list">
+            <?php while ($comment = mysqli_fetch_assoc($comments)): ?>
                 <div class="comment">
-                    <div class="comment-header">
-                        <p class="comment-author"><strong>asdasdaf1243</strong> <span class="comment-date">Jul 7, 10:23</span></p>
-                    </div>
-                    <p class="comment-text">Cag!!!!</p>
+                    <p class="comment-author">
+                        <strong><?= htmlspecialchars($comment['Username']) ?></strong>
+                        <span class="comment-date">
+                            <?= date("M d, H:i", strtotime($comment['CommentDate'])) ?>
+                        </span>
+                    </p>
+                    <p class="comment-text"><?= htmlspecialchars($comment['CommentText']) ?></p>
+
+                    <?php if ($userID === $comment['UserID']): ?>
+                        <form method="POST" action="DeleteComment.php">
+                            <input type="hidden" name="comment_id" value="<?= $comment['CommentID'] ?>">
+                            <input type="hidden" name="post_id" value="<?= $postID ?>">
+                            <button class="edit-btn">Delete</button>
+                        </form>
+                    <?php endif; ?>
                 </div>
-            </div>
+            <?php endwhile; ?>
+        </div>
 
-            <div class="comment-form">
-                <p>Add a comment:</p>
-                <textarea class="comment-input" placeholder="Share your thoughts..."></textarea>
+        <?php if ($userID): ?>
+            <form class="comment-form" method="POST" action="AddComment.php">
+                <input type="hidden" name="post_id" value="<?= $postID ?>">
+                <textarea name="comment_text" class="comment-input" required></textarea>
                 <button class="post-comment-btn">Post Comment</button>
-                <button class="edit-btn">Delete Comment</button>
-            </div>
-        </section>
-    </main>
+            </form>
+        <?php endif; ?>
+    </section>
+</main>
 
-    <footer>
-        © 2025 VinCraft Community. All rights reserved.
-    </footer>
+<footer>
+    © 2025 VinCraft Community. All rights reserved.
+</footer>
 
-    <script src="DetailPage.js"></script>
 </body>
 </html>

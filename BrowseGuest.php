@@ -1,6 +1,9 @@
 <?php
 include 'database.php';
 
+$search = $_GET['search'] ?? '';
+$category = $_GET['category'] ?? '';
+
 $query = "
     SELECT 
         p.PostID,
@@ -12,21 +15,40 @@ $query = "
     FROM Post p
     JOIN users u ON p.UserID = u.UserID
     JOIN Category c ON p.CategoryID = c.CategoryID
-    ORDER BY p.UploadDate DESC
+    WHERE 1
 ";
 
-$result = mysqli_query($conn, $query);
+$params = [];
+$types = "";
 
-if (!$result) {
-    die('Query failed: ' . mysqli_error($conn));
+if (!empty($search)) {
+    $query .= " AND p.Title LIKE ?";
+    $params[] = "%$search%";
+    $types .= "s";
 }
+
+if (!empty($category) && $category !== "All") {
+    $query .= " AND c.CategoryName = ?";
+    $params[] = $category;
+    $types .= "s";
+}
+
+$query .= " ORDER BY p.UploadDate DESC";
+
+$stmt = mysqli_prepare($conn, $query);
+
+if (!empty($params)) {
+    mysqli_stmt_bind_param($stmt, $types, ...$params);
+}
+
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Browse Guest</title>
     <link href="https://fonts.googleapis.com/css?family=League Spartan" rel="stylesheet">
     <link rel="stylesheet" href="BrowseGuest.css">
@@ -45,26 +67,40 @@ if (!$result) {
 
 <section class="browse-header">
     <h2 class="browse-title">BROWSE POSTS</h2>
-    <div class="browse-controls">
-        <input class="search-input" type="text" placeholder="Search by title..." disabled>
-        <select class="category-select" disabled>
-            <option>All Categories</option>
-            <option>Builds</option>
-            <option>Tutorial</option>
-            <option>News</option>
-            <option>Mods</option>
-            <option>Redstone</option>
-            <option>Showcase</option>
+
+    <form class="browse-controls" method="GET">
+        <input 
+            class="search-input" 
+            type="text" 
+            name="search"
+            placeholder="Search by title..."
+            value="<?= htmlspecialchars($search) ?>"
+        >
+
+        <select class="category-select" name="category">
+            <option value="All">All Categories</option>
+            <?php
+            $catRes = mysqli_query($conn, "SELECT CategoryName FROM Category");
+            while ($cat = mysqli_fetch_assoc($catRes)):
+            ?>
+                <option 
+                    value="<?= $cat['CategoryName'] ?>"
+                    <?= $category === $cat['CategoryName'] ? 'selected' : '' ?>
+                >
+                    <?= $cat['CategoryName'] ?>
+                </option>
+            <?php endwhile; ?>
         </select>
-        <button class="filter-btn" disabled>Filter</button>
-    </div>
+
+        <button class="filter-btn" type="submit">Filter</button>
+    </form>
 </section>
 
 <div class="posts-container">
 <?php if (mysqli_num_rows($result) > 0): ?>
     <?php while ($post = mysqli_fetch_assoc($result)): ?>
         <div class="post-card">
-            <img src="asset/<?= htmlspecialchars($post['ImagePath']) ?>" alt="Post thumbnail">
+            <img src="asset/<?= htmlspecialchars($post['ImagePath']) ?>">
 
             <h3><?= htmlspecialchars($post['Title']) ?></h3>
 
@@ -92,7 +128,7 @@ if (!$result) {
         </div>
     <?php endwhile; ?>
 <?php else: ?>
-    <p style="text-align:center; width:100%;">No posts available.</p>
+    <p style="text-align:center; width:100%;">No posts found.</p>
 <?php endif; ?>
 </div>
 
